@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { getPosts, postUrl, base } from '../lib/posts';
+
+const latest = (await getPosts()).slice(0, 3);
+---
+<BaseLayout>
+  <h2 class="section-title">Najnowsze wpisy</h2>
+  <ul class="cards">
+    {latest.map((post) => (
+      <li>
+        <PostCard
+          href={postUrl(post)}
+          tag={post.data.tag}
+          title={post.data.title}
+          description={post.data.description}
+          code={post.data.code}
+        />
+      </li>
+    ))}
+  </ul>
+  <p class="more"><a class="button" href={`${base}artykuly/`}>Wszystkie artykuły</a></p>
+</BaseLayout>
+
+<style>
+  .more { margin: 32px var(--gutter) 0; }
+</style>

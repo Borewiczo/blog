@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts, postUrl } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+<BaseLayout title="Artykuły" description="Wszystkie wpisy na blogu.">
+  <h1 class="section-title">Artykuły</h1>
+  <ul class="cards">
+    {posts.map((post) => (
+      <li>
+        <PostCard
+          href={postUrl(post)}
+          tag={post.data.tag}
+          title={post.data.title}
+          description={post.data.description}
+          code={post.data.code}
+        />
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

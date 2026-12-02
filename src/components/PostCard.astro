@@ -1,0 +1,83 @@
+---
+interface Props {
+  href: string;
+  tag: string;
+  title: string;
+  description: string;
+  code?: string;
+}
+const { href, tag, title, description, code } = Astro.props;
+---
+<article class="card">
+  <p class="card-tag">{tag}</p>
+  <h3 class="card-title"><a href={href}>{title}</a></h3>
+  <p class="card-desc">{description}</p>
+  {code && <pre class="card-code"><code>{code}</code></pre>}
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 20px;
+    border: 2px solid var(--card-border);
+    border-top-width: 6px;
+    border-top-color: var(--card-top-1);
+    background: var(--bg);
+    transition: transform .15s ease;
+  }
+  .card:hover { transform: translateY(-3px); }
+  .card:focus-within { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+  .card-tag {
+    margin: 0 0 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--label);
+  }
+  .card-title {
+    margin: 0 0 8px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 1.25;
+  }
+  .card-title a { color: var(--text); text-decoration: none; }
+  /* cała karta klikalna */
+  .card-title a::after { content: ''; position: absolute; inset: 0; }
+  .card-title a:focus-visible { outline: none; }
+
+  .card-desc {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.5;
+    opacity: .8;
+    flex: 1;
+  }
+  .card-code {
+    margin: 12px 0 0;
+    padding: 8px 10px;
+    border-left: 3px solid var(--color-primary);
+    background: var(--code-bg);
+    color: var(--code-text);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  @media (max-width: 700px) {
+    .card { padding: 14px 16px; border-top-width: 5px; }
+    .card-tag { font-size: 11px; }
+    .card-title { font-size: 19px; }
+    .card-desc { font-size: 14px; }
+    .card-code { font-size: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card { transition: none; }
+    .card:hover { transform: none; }
+  }
+</style>

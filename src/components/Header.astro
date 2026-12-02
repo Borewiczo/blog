@@ -1,0 +1,89 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+
+const links = [
+  { href: `${base}artykuly/`, label: 'Artykuły' },
+  { href: `${base}projekty/`, label: 'Projekty' },
+  { href: `${base}o-mnie/`, label: 'O mnie' },
+  { href: `${base}kontakt/`, label: 'Kontakt' },
+];
+---
+<header class="site-header">
+  <div class="toggle-wrap"><ThemeToggle /></div>
+  <a class="logo" href={base}>
+    <img class="theme-dark-only" src={`${base}logo-ciemne.svg`} alt="Krystian Grodzki – Programmer" width="678" height="184" />
+    <img class="theme-light-only" src={`${base}logo-jasne.svg`} alt="Krystian Grodzki – Programmer" width="678" height="184" />
+  </a>
+  <nav class="menu" aria-label="Menu główne">
+    <ul>
+      {links.map((l) => (
+        <li>
+          <a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header { width: 100%; position: relative; }
+  .toggle-wrap { position: absolute; top: 16px; right: 24px; }
+  .logo {
+    display: block;
+    width: 560px;
+    max-width: calc(100% - 32px);
+    margin: 44px auto 36px;
+  }
+  .logo img { width: 100%; height: auto; }
+
+  .menu {
+    border-top: 2px solid var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+  }
+  .menu ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 56px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .menu a {
+    display: flex;
+    align-items: center;
+    height: 56px;
+    padding: 0 28px;
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text);
+    border-bottom: 3px solid transparent;
+  }
+  .menu a { transition: background-color .15s ease, color .15s ease; }
+  .menu a:hover {
+    background: var(--color-primary);
+    color: var(--color-neutral-light);
+  }
+  .menu a[aria-current='page'] { border-bottom-color: var(--menu-active); }
+  .menu a:focus-visible { outline-offset: -4px; }
+
+  @media (max-width: 700px) {
+    .toggle-wrap { position: static; display: flex; justify-content: flex-end; padding: 8px 16px 0; }
+    .logo { width: 320px; margin: 8px auto 26px; }
+    .menu ul { height: 46px; }
+    .menu a {
+      height: 46px;
+      min-width: 44px;
+      padding: 0 9px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      justify-content: center;
+    }
+  }
+</style>
