@@ -14,6 +14,12 @@ const {
 } = Astro.props;
 const fullTitle = title ? `${title} | ${siteName}` : siteName;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+// Statystyki odwiedzin (GoatCounter). Wpisz swój kod konta, np. 'krystiangrodzki'
+// (z adresu https://krystiangrodzki.goatcounter.com). Pusty = statystyki wyłączone.
+// Skrypt ładuje się tylko w zbudowanej stronie, nie przy `npm run dev`.
+const GOATCOUNTER_CODE = 'krystian';
+const analytics = import.meta.env.PROD && GOATCOUNTER_CODE !== '';
 ---
 <!doctype html>
 <html lang="pl" data-theme="dark">
@@ -44,6 +50,10 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+
+    {analytics && (
+      <script is:inline async data-goatcounter={`https://${GOATCOUNTER_CODE}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>
+    )}
   </head>
   <body>
     <Header />
