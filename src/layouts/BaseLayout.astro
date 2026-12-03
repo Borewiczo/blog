@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import NewsletterStrip from '../components/NewsletterStrip.astro';
+import { NEWSLETTER_ENABLED } from '../config';
 
 interface Props {
   title?: string;
@@ -60,6 +61,6 @@ const analytics = import.meta.env.PROD && GOATCOUNTER_CODE !== '';
     <main class="site-main container" id="tresc">
       <slot />
     </main>
-    <NewsletterStrip />
+    {NEWSLETTER_ENABLED && <NewsletterStrip />}
   </body>
 </html>

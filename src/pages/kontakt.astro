@@ -1,11 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { NEWSLETTER_ENABLED } from '../config';
 ---
 <BaseLayout title="Kontakt" description="Jak się ze mną skontaktować.">
   <div class="prose">
     <h1>Kontakt</h1>
-    <p>Napisz do mnie: <a href="mailto:kontakt@example.com">kontakt@example.com</a> (zmień na swój adres).</p>
-    <h2 id="newsletter">Newsletter</h2>
-    <p>Jeden praktyczny wpis w miesiącu. Podepnij tutaj formularz swojego dostawcy newslettera (np. Buttondown, MailerLite).</p>
+    <p>Napisz do mnie: <a href="mailto:krystian.programmer@gmail.com">krystian.programmer@gmail.com</a>.</p>
+    {NEWSLETTER_ENABLED && (
+      <>
+        <h2 id="newsletter">Newsletter</h2>
+        <p>Jeden praktyczny wpis w miesiącu. Podepnij tutaj formularz swojego dostawcy newslettera (np. Buttondown, MailerLite).</p>
+      </>
+    )}
   </div>
 </BaseLayout>
