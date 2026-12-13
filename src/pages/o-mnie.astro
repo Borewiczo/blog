@@ -1,10 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { base } from '../lib/posts';
 ---
-<BaseLayout title="O mnie" description="Kilka słów o mnie.">
+<BaseLayout title="O mnie" description="Krystian – programista Java i Spring Boot, w zawodzie od 2017 roku.">
   <div class="prose">
     <h1>O mnie</h1>
-    <p>Cześć, jestem Krystian, programista. Piszę o dobrych praktykach, testowaniu i architekturze — niezależnie od języka.</p>
-    <p>Uzupełnij tę stronę o swoje doświadczenie i zainteresowania.</p>
+    <p>Cześć, jestem Krystian, programista Java z doświadczeniem zawodowym od 2017 roku.</p>
+    <p>Od 2021 roku tworzę backend w Javie i Spring Boot. Na co dzień pracuję z MongoDB, PostgreSQL, Kafką, Dockerem i Azure Kubernetes Service (AKS). Obecnie rozwijam oprogramowanie dla dużych sieci restauracji.</p>
+    <p>Programowanie wciągnęło mnie już w technikum informatycznym, a potem skończyłem studia na tym samym kierunku.</p>
+    <p>Na blogu dzielę się przemyśleniami o pracy programisty, na przykład o tym, jak AI zmienia codzienną pracę z kodem. Z natury jestem ciekawski, więc piszę też o tym, jak działają różne elementy programowania, które akurat zgłębiam.</p>
+    <p>Chcesz porozmawiać o programowaniu albo współpracy? <a href={`${base}kontakt/`}>Napisz do mnie</a>.</p>
   </div>
 </BaseLayout>
